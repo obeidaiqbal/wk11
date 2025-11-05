@@ -6,7 +6,7 @@ window.addEventListener("load", function() {
 
 document.querySelector("#play").addEventListener("click", function() {
  	console.log("Play Video");
-	console.log("Volume: " + video.volume * 100 + "%");
+	document.querySelector("#volume").innerHTML = video.volume * 100 + "%";
 	video.play();
 });
 
@@ -30,7 +30,7 @@ document.querySelector("#faster").addEventListener("click", function() {
 });
 
 document.querySelector("#skip").addEventListener("click", function() {
- 	console.log("Skip 5 seconds");
+ 	console.log("Skip 10 seconds");
 	video.currentTime += 10;
 	console.log("Video Duration is " + video.duration);
 	console.log("Current Location is " + video.currentTime);
