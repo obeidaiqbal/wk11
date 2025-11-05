@@ -6,6 +6,7 @@ window.addEventListener("load", function() {
 
 document.querySelector("#play").addEventListener("click", function() {
  	console.log("Play Video");
+	console.log("Volume: " + video.volume * 100 + "%");
 	video.play();
 });
 
@@ -17,20 +18,20 @@ document.querySelector("#pause").addEventListener("click", function() {
 document.querySelector("#slower").addEventListener("click", function() {
  	console.log("Slow Down Video");
 	console.log("Current Speed is " + video.playbackRate);
-	video.playbackRate *= 0.5;
+	video.playbackRate *= 0.9;
 	console.log("New Speed is " + video.playbackRate);
 });
 
 document.querySelector("#faster").addEventListener("click", function() {
  	console.log("Speed Up Video");
 	console.log("Current Speed is " + video.playbackRate);
-	video.playbackRate *= 2;
+	video.playbackRate /= 0.9;
 	console.log("New Speed is " + video.playbackRate);
 });
 
 document.querySelector("#skip").addEventListener("click", function() {
  	console.log("Skip 5 seconds");
-	video.currentTime += 5;
+	video.currentTime += 10;
 	console.log("Video Duration is " + video.duration);
 	console.log("Current Location is " + video.currentTime);
 	if (video.currentTime >= video.duration) {
@@ -55,7 +56,7 @@ document.querySelector("#mute").addEventListener("click", function() {
 document.querySelector("#slider").addEventListener("click", function() {
 	let button = document.querySelector("#volume");
 	video.volume = this.value / 100;
- 	console.log("New Video Volume: " + video.volume * 100);
+ 	console.log("New Video Volume: " + video.volume * 100 + "%");
 	button.innerHTML = video.volume * 100 + "%";
 });
 
